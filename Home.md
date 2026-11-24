@@ -60,5 +60,5 @@ nodo, fechas críticas y mapa de vulnerabilidad). Ver
 | Qué | Dónde |
 |---|---|
 | Demanda eléctrica, cada 5 min | API de CAMMESA, `id_region` 1943 (EDELAP) |
-| Temperatura del aire, horaria | NSRDB (NREL), derivada del reanálisis MERRA-2 |
+| Temperatura del aire, horaria | Fuente externa sin documentar. [Verificación del cruce](2-Datos-y-limpieza) |
 | Subestaciones y líneas | [sig.energia.gob.ar](https://sig.energia.gob.ar/v/) — Secretaría de Energía |

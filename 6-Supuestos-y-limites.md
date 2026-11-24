@@ -87,15 +87,18 @@ minutos, la temperatura es la misma durante 12 ticks. No es un problema —la
 demanda térmica no cambia en 5 minutos— pero conviene saberlo al leer los
 gráficos.
 
-## 7 · La temperatura es un dato modelado, no medido
+## 7 · La fuente de la temperatura no está documentada
 
-Viene del NSRDB, y ahí la temperatura se toma del reanálisis MERRA-2 de la
-NASA: un modelo que reconstruye el estado de la atmósfera sobre una grilla. Es
-consistente y sin huecos, pero no es la medición de una estación local.
+La API de CAMMESA no devuelve temperatura para EDELAP, así que la columna se
+cruzó con una fuente externa y el script del cruce no se conservó. Tampoco se
+puede reproducir la descarga: la API ya no sirve el histórico de febrero.
 
-Falta registrar qué producto del NSRDB se usó y con qué coordenadas, y corregir
-la presentación inicial, que atribuye la temperatura al Servicio Meteorológico
-Nacional. Ver [2 · Datos y limpieza](2-Datos-y-limpieza).
+Lo que sí está verificado es que las dos series corresponden al mismo período,
+con tres pruebas independientes. Ver
+[2 · Datos y limpieza](2-Datos-y-limpieza).
+
+Queda averiguar la fuente y dejarla escrita, y corregir la presentación
+inicial, que la atribuye al Servicio Meteorológico Nacional.
 
 ## 8 · La demanda incluye todo
 

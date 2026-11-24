@@ -71,9 +71,10 @@ python "script La Plata.py"
 Cachea un JSON por día en `data/laplata_raw/`, así que una segunda corrida no
 vuelve a pegarle a la API.
 
-> La columna de temperatura **no la produce ese script**: sale de cruzar la
-> serie de CAMMESA con datos del NSRDB. El script del cruce no está en el repo.
-> Ver [2 · Datos y limpieza](2-Datos-y-limpieza).
+> La columna de temperatura **no la produce ese script**: la API no la devuelve
+> para EDELAP. Se cruzó con una fuente externa y ese script no está en el repo.
+> La API tampoco sirve ya el histórico de febrero, así que los CSV del repo son
+> el único registro. Ver [2 · Datos y limpieza](2-Datos-y-limpieza).
 
 ---
 

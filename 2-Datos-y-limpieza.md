@@ -19,54 +19,64 @@ respetado en las 25.919 diferencias.
 
 ## De dónde sale la temperatura
 
-La API de CAMMESA devuelve demanda, no temperatura. La columna `temperatura_c`
-se agregó cruzando esa serie con datos del **NSRDB** (*National Solar Radiation
-Database*, del NREL), que publica variables meteorológicas derivadas de
-satélite para las Américas.
+La API de CAMMESA declara un campo `temp`, pero **para EDELAP viene siempre
+vacío**. Se comprobó recorriendo las 36 regiones que publica el servicio: solo
+las agregadas grandes (Buenos Aires, GBA, NEA, NOA, Centro, Litoral, Comahue,
+Patagonia, Cuyo y Total del SADI) devuelven temperatura, y aun esas la traen en
+**97 de 289 puntos diarios**. Las distribuidoras —Edenor, Edesur y Edelap entre
+ellas— y todas las provincias devuelven `dem` y nada más.
 
-El cruce no tocó la demanda: `demanda_la_plata_2026_con_temperatura.csv` es
-idéntico fila por fila a `laplata_demanda_feb_may_2026.csv` en `fecha` y
-`dem_mw`. El merge solo agregó una columna.
+Por eso la columna `temperatura_c` se agregó cruzando la serie de CAMMESA con
+una **fuente meteorológica externa**. El script del cruce no se conservó, así
+que la fuente no quedó documentada.
 
 ### Las dos series no tienen el mismo paso
 
 | Serie | Fuente | Paso |
 |---|---|---|
 | Demanda | CAMMESA | **5 minutos** |
-| Temperatura | NSRDB | **1 hora** |
+| Temperatura | externa | **1 hora** |
 
 En el archivo cruzado la temperatura aparece una vez por hora, repetida en las
-12 muestras de esa hora. Verificado: hay exactamente **un valor distinto por
-hora de reloj** en las 2.161 horas del período, y el valor cambia siempre en el
-minuto 0.
+12 muestras de esa hora: hay exactamente un valor distinto por hora de reloj en
+las 2.161 horas del período, y cambia siempre en el minuto 0. La resolución
+real de la temperatura es horaria aunque el archivo tenga una fila cada 5
+minutos. Rango 7,3 – 37,8 °C, sin faltantes.
 
-Importa al leer los resultados: la resolución real de la temperatura es
-**horaria**, aunque el archivo tenga una fila cada 5 minutos. Si el modelo
-corre con tick de 5 minutos, la temperatura es la misma durante 12 ticks.
+El cruce **no tocó la demanda**: `demanda_la_plata_2026_con_temperatura.csv` es
+idéntico fila por fila a `laplata_demanda_feb_may_2026.csv` en `fecha` y
+`dem_mw`, y esas fechas vienen de la respuesta de la API, no las construye el
+script.
 
-Rango: 7,3 – 37,8 °C.
+### La verificación del cruce
 
-### Por qué la serie no tiene ni un hueco
+La descarga no se puede reproducir: la API ya no sirve el histórico de febrero,
+devuelve `[]` tanto para EDELAP como para Buenos Aires. Los CSV del repositorio
+son el único registro de esos datos.
 
-2.161 horas sin un solo faltante, lo que no se parece a una estación
-meteorológica. La explicación está en el origen: la temperatura del NSRDB no la
-mide el satélite, se toma del reanálisis **MERRA-2** de la NASA. Un reanálisis
-es un modelo que reconstruye el estado de la atmósfera, así que entrega una
-grilla completa por construcción.
+Como no se puede reproducir, se comprobó por otra vía que las dos series
+correspondan al mismo período:
 
-Es un dato consistente y sin huecos, pero **es una estimación modelada, no una
-medición local**. No equivale a la temperatura registrada en el Observatorio de
-La Plata.
+1. **Coincidencia de los días calurosos.** Sobre 91 días, los tres más
+   calurosos (3/2 con 37,8 °C, 10/2 con 36,3 y 2/2 con 35,3) quedan **1.º, 3.º
+   y 4.º** en demanda, medida como residuo después de quitar el efecto de la
+   hora y del tipo de día. La probabilidad de que tres días cualesquiera caigan
+   los tres entre los cinco primeros es de **1 en 12.000**.
+2. **Prueba de desfasaje.** Desplazando la serie de temperatura, el exceso de
+   demanda en los días de más de 32 °C da +39,6 MW sin desplazar, +37,0 con un
+   día, +6,0 con cinco y −31,4 con treinta. El máximo está en cero y decae a
+   los costados.
+3. **Alineación horaria.** En los días de más de 33 °C el exceso de demanda
+   hace pico a las 15 h (+94 MW), que es cuando esos mismos días hacían pico de
+   temperatura.
 
-> ⚠️ **Dos cosas pendientes de documentar.** El script que bajó y cruzó los
-> datos no está: `Datasets/archivo.py` existe pero está vacío. Y no quedó
-> registrado qué producto del NSRDB se usó ni con qué coordenadas; el NSRDB
-> tiene productos de distinta resolución (el v3 de las Américas es de 4 km y
-> 30 min; hay uno del hemisferio occidental de 2 km y 10 min). Conviene anotar
-> cuál fue antes de la entrega final.
->
-> Hay además un error a corregir en la presentación inicial, que atribuye la
-> temperatura al **Servicio Meteorológico Nacional**.
+**Las dos series son del mismo período.** La fuente no está documentada, pero
+el cruce está verificado.
+
+> ⚠️ Pendiente: averiguar de qué fuente se bajó la temperatura y dejarlo
+> escrito. La presentación inicial la atribuye al Servicio Meteorológico
+> Nacional, lo que no es compatible con una serie horaria de 90 días sin un
+> solo faltante.
 
 ## El dato crudo no se puede usar
 
