@@ -27,8 +27,8 @@ Patagonia, Cuyo y Total del SADI) devuelven temperatura, y aun esas la traen en
 ellas— y todas las provincias devuelven `dem` y nada más.
 
 Por eso la columna `temperatura_c` se agregó cruzando la serie de CAMMESA con
-una **fuente meteorológica externa**. El script del cruce no se conservó, así
-que la fuente no quedó documentada.
+otro dataset. Ni el script del cruce ni el archivo de temperatura original
+quedaron en el repositorio, así que la fuente no está documentada.
 
 ### Las dos series no tienen el mismo paso
 
@@ -73,10 +73,11 @@ correspondan al mismo período:
 **Las dos series son del mismo período.** La fuente no está documentada, pero
 el cruce está verificado.
 
-> ⚠️ Pendiente: averiguar de qué fuente se bajó la temperatura y dejarlo
-> escrito. La presentación inicial la atribuye al Servicio Meteorológico
-> Nacional, lo que no es compatible con una serie horaria de 90 días sin un
-> solo faltante.
+> ⚠️ La fuente de la temperatura queda pendiente de documentar. La presentación
+> inicial la atribuye al Servicio Meteorológico Nacional, lo que no es
+> compatible con una serie horaria de 90 días sin un solo faltante: conviene no
+> repetirlo hasta poder confirmarlo. Si aparece el archivo original o el script
+> del cruce, documentarlo acá.
 
 ## El dato crudo no se puede usar
 
