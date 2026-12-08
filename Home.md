@@ -13,17 +13,24 @@ eléctrica real de la concesión de EDELAP. Responde una pregunta concreta:
 
 ## El resultado, en una línea
 
-Corriendo el 3 de febrero de 2026, el día más caluroso del período medido
-(37,8 °C a las 15), la subestación más exigida llega al **92,7 %** de su
-capacidad y no corta. El mismo día con **+3 °C** se va a **124 %** y corta
-tres veces.
+Sobre los **noventa días del verano 2026**, con los 36 transformadores
+barriales y los hogares como agentes, 30 repeticiones por escenario:
 
-> **Ese número es de la entrega de avance y está en revisión.** Desde que el
-> modelo bajó al nivel barrial, los 36 transformadores MT/BT cortan antes y le
-> sacan carga a la subestación, que deja de llegar al umbral. El resultado no
-> desaparece: **se muda un escalón más abajo**, que es justamente donde ocurren
-> los apagones reales de La Plata. Se está recorriendo el período completo para
-> medirlo bien.
+| Escenario | Cortes barriales | Cortes en AT/MT | Días afectados |
+|---|---|---|---|
+| Tal cual pasó | **14,5 ± 6,6** | 0 | 3 |
+| **+1,5 °C** | **46,4 ± 10,5** | 0 | 4 |
+| **+3 °C** | **104,2 ± 18,5** | 0 | 7 |
+
+Tres grados multiplican los cortes por **siete**. Y todo el verano se juega en
+cuatro días de febrero: el 03/02 solo concentra entre el 45 % y el 76 % de los
+cortes según el escenario.
+
+> **Las subestaciones de alta tensión no cortan nunca.** En la entrega de
+> avance decíamos que con +3 °C MT095 cortaba tres veces; con el nivel barrial
+> modelado, los transformadores de barrio cortan antes y le sacan la carga de
+> encima. El fenómeno no desapareció: **se mudó un escalón más abajo**, que es
+> exactamente donde ocurren los apagones reales de La Plata.
 
 ---
 
@@ -62,8 +69,10 @@ Y sobre eso, lo que se agregó después de la entrega de avance:
 | Hogares como agentes (~1.967, umbral individual e histéresis) | **hecho**, validado con R² = 0,9896 ± 0,0033 sobre 30 semillas |
 | 36 nodos barriales MT/BT en el casco urbano | **hecho**, conservando los 196.972 clientes y los kVA oficiales |
 | El orden de caída deja de ser fijo | **resuelto** — ver [supuesto 4](6-Supuestos-y-limites) |
-| Los 90 días en tres escenarios, con 30 repeticiones | **en curso** |
-| Las tres salidas prometidas | frecuencia de falla y fechas críticas salen de las corridas en curso; el mapa de vulnerabilidad se arma después |
+| Los 90 días en tres escenarios, con 30 repeticiones | **hecho** — 780 corridas, 46 min con 8 hilos |
+| Frecuencia de falla por nodo | **hecha** — 14, 16 y 25 de 36 nodos según el escenario |
+| Fechas críticas de saturación | **hechas** — 3, 4 y 7 días |
+| Mapa de vulnerabilidad barrial | pendiente, se arma sobre las dos anteriores |
 
 **Los experimentos de BehaviorSpace viven dentro del `.nlogox`**, así que
 cualquiera reproduce las corridas abriendo el modelo. Ver

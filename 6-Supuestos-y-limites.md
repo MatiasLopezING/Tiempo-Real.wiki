@@ -31,15 +31,17 @@ banda de sensibilidad y los resultados conviene presentarlos como banda.
 noventa días lo deja a la vista: los cortes barriales crecen de forma
 explosiva dentro de la propia banda declarada.
 
-| `escala` | Cortes barriales en 90 días |
+| `escala` | Cortes barriales en 90 días (media de 30) |
 |---|---|
-| 0,40 | ninguno |
-| 0,50 | ~12 |
-| 0,55 | ~69 |
-| 0,60 | ~279 |
-| 0,70 | ~2.680 |
+| 0,40 | 0,0 |
+| 0,45 | 0,6 |
+| **0,50** | **12,9** |
+| 0,55 | 64,7 |
+| 0,60 | 194,1 |
+| 0,65 | 650,5 |
+| 0,70 | 2.081,3 |
 
-Entre 0,50 y 0,60 hay un factor 22. Es decir que **el resultado principal
+Entre 0,50 y 0,60 hay un factor 15. Es decir que **el resultado principal
 depende fuertemente del parámetro peor justificado del modelo**, y eso hay que
 decirlo antes que preguntarlo. La defensa honesta es que 0,50 no se eligió para
 que diera lindo: es el cociente de clientes, el único de los dos anclajes que
@@ -183,21 +185,23 @@ enteramente a los aires domésticos es una simplificación.
 
 ## Lo que falta, en orden
 
-1. ~~Correr los noventa días.~~ **En curso.** Las primeras corridas de 90 días
-   tenían un sesgo: el procedimiento trataba los 91 días como hábiles, y 26 de
-   ellos (el 29 %) son fin de semana, cuando la demanda base es menor. Eso
-   sobreestimaba los cortes. Corregido con el reporter `finde-ahora?`, que
-   deduce el tipo de día de la fecha; se está recorriendo todo.
+1. ~~Correr los noventa días.~~ **Hecho.** 780 corridas en tres escenarios y
+   tres barridos, 30 repeticiones cada punto. Las primeras corridas tenían un
+   sesgo —trataban los 91 días como hábiles, y 26 son fin de semana— corregido
+   con el reporter `finde-ahora?`, que deduce el tipo de día de la fecha.
+   Rehacerlas bajó los cortes de +3 °C un 13 %, de 120,3 a **104,2 ± 18,5**.
 2. ~~Los hogares como agentes.~~ **Hecho.** ~1.967 agentes con umbral
    individual e histéresis. La validación contra la curva de CAMMESA da
    **R² = 0,9896 ± 0,0033** sobre 30 semillas (RMSE 4,74 ± 0,74 MW sobre un
    pico de 275 MW, ~1,7 %) y **RMSE 0,74 ± 0,23 puntos porcentuales** en la
    curva estática de 20 a 44 °C.
-3. **Las tres salidas.** La frecuencia de falla por nodo y las fechas críticas
-   salen de las corridas en curso; el mapa de vulnerabilidad barrial se arma
-   sobre esas dos.
-4. **Los escenarios a futuro:** los mismos noventa días con +1,5 °C y +3 °C,
-   con 30 repeticiones cada uno, porque con agentes el modelo dejó de ser
-   determinista y un número suelto ya no alcanza.
+3. **Las tres salidas.** Frecuencia de falla por nodo y fechas críticas:
+   **hechas**. Falta el mapa de vulnerabilidad barrial, que se arma sobre esas
+   dos.
+4. ~~Los escenarios a futuro.~~ **Hechos**, con 30 repeticiones cada uno
+   porque con agentes el modelo dejó de ser determinista. Vale la pena
+   reportar que agentes y fórmula agregada dan la **misma media** (102,6 contra
+   100,3) pero con un desvío **seis veces mayor** (17,8 contra 2,8): el modelo
+   de agentes no cambia cuántos cortes se esperan, cambia cuánto pueden variar.
 5. ~~Bajar un nivel.~~ **Hecho.** 36 nodos barriales MT/BT en el casco urbano.
    Ver el supuesto 3 sobre qué parte de eso es dato y qué parte es nuestra.
