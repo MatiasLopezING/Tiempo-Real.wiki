@@ -11,7 +11,11 @@
 5. [El modelo en NetLogo](5-El-modelo-en-NetLogo)
 6. [Supuestos y límites](6-Supuestos-y-limites)
 7. [Cómo correrlo](7-Como-correrlo)
+8. [Validación y calibración](8-Validacion-y-calibracion)
+9. [Resultados](9-Resultados)
+10. [El paper](10-El-paper)
 
 **Repositorio**
 
 [Tiempo-Real](https://github.com/MatiasLopezING/Tiempo-Real)
+[Paper final](https://github.com/MatiasLopezING/Tiempo-Real/tree/main/TrabajoFinal/paper)
