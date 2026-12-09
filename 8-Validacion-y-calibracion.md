@@ -75,7 +75,7 @@ porque son una decisión estructural, y se reajustaron solo los coeficientes.
 | Tramo | MAE (MW) | MAPE (%) | R² |
 |---|---|---|---|
 | Calibración — 1 feb a 15 mar | 27,6 | 7,3 | 0,711 |
-| **Verificación — 16 mar a 2 may** | **33,5** | **10,2** | **0,479** |
+| **Verificación — 16 mar a 2 may** | **33,5** | **10,2** | **0,478** |
 
 El error absoluto medio crece un **21 %** fuera de muestra. La caída del R² es
 más llamativa pero menos informativa: el tramo de verificación es otoñal y
@@ -93,6 +93,10 @@ sus muestras superan el segundo quiebre.
 
 Esto no es un detalle de método: es la limitación principal del trabajo, está
 escrita en negrita en el paper y es la primera línea de trabajos futuros.
+
+> Todos los números de esta página se reproducen corriendo
+> `analisis/verificacion_calibracion.py`, que parte del CSV crudo y no depende
+> del notebook.
 Extender la serie a uno o más veranos completos —sobre todo a episodios de ola
 de calor— es lo que permitiría someter esa pendiente a una prueba real en lugar
 de extrapolarla.
